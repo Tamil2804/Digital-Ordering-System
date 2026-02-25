@@ -1,0 +1,76 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="start.css">
+</head>
+<style>
+    *{
+    margin: 0px;
+    padding: 0px;
+   
+}
+@font-face{
+    font-family: title;
+    src: url(PotttaOne-Regular.ttf);
+}
+@font-face{
+    font-family: wel;
+    src: url(Memphis\ River.otf);
+}
+.back-image{
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    min-height: 100vh;
+    background-image: url(rees.img.jpg);
+    background-repeat: no-repeat;
+    background-size: cover;
+    z-index: -1;
+    filter: blur(1px);
+}
+
+.container {
+    display: flex;
+    flex-wrap: wrap; /* Allows buttons to wrap onto new lines */
+    gap: 20px; /* Adjust space as needed */
+    justify-content: center; /* Center-aligns buttons */
+    margin-top: 9%;
+}
+.ab{
+    background-color: rgb(255, 0, 13);
+    color: white;
+    height: 80px;
+    width: 200px;
+    margin-top: 9%;
+    font-size: medium;
+    border-radius: 30px;
+    margin-right: 50px;
+    
+}
+</style>
+<body>
+    <div class="back-image"></div>
+       <div class="container">
+        <center><a href="home.html">
+        <button class="ab"type="button">INDIAN FOODS</button>
+        </a>
+        <button class="ab"type="button">CHINESE FOODS</button>
+        <button class="ab"type="button">KOREAN FOODS</button>
+        <br>
+        <button class="ab"type="button"> ITALIAN FOODS</button>
+        <button class="ab"type="button">MALASIYAN FOODS</button>
+        <button class="ab"type="button">JUICE</button>
+        <br>
+        <button class="ab"type="button">ICE CREAMS</button>
+        <button class="ab"type="button">FAMILY PACKS</button>
+        <button class="ab"type="button">SPECIAL DESSERTS</button>
+    </center>
+</div> 
+         </a>
+</body>
+</html>

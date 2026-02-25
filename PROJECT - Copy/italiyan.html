@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Indian Foods</title>
+    <link rel="stylesheet" href="styles.css"> <!-- Link external CSS -->
+</head>
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Arial, sans-serif;
+    }
+    body {
+        background-color: #f5f5f5;
+        text-align: center;
+    }
+    h1 {
+        margin-top: 20px;
+        color: #d32f2f;
+    }
+    .food-container {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 20px;
+        padding: 20px;
+    }
+    .food-item {
+        background: white;
+        padding: 15px;
+        border-radius: 10px;
+        box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+        width: 250px;
+        text-align: center;
+    }
+    .food-item img {
+        width: 100%;
+        height: 150px;
+        border-radius: 10px;
+        object-fit: cover;
+    }
+    .food-item h3 {
+        margin: 10px 0;
+    }
+    .back-button {
+        display: inline-block;
+        margin-top: 20px;
+        padding: 10px 20px;
+        background: #d32f2f;
+        color: white;
+        text-decoration: none;
+        border-radius: 5px;
+    }
+    .back-button:hover {
+        background: #b71c1c;
+    }
+</style>
+<body>
+    <h1>Italian Foods</h1>
+    
+    <div class="food-container">
+        <div class="food-item">
+            <img src="images/spa.jpg" alt="Idly">
+            <h3>Spaghetti</h3>
+        </div>
+        <div class="food-item">
+            <img src="images/ribollita.avif" alt="Dosa">
+            <h3>Ribollita</h3>
+        </div>
+        <div class="food-item">
+            <img src="images/polenta.jpg" alt="Biryani">
+            <h3>Polenta</h3>
+        </div>
+        <div class="food-item">
+            <img src="images/focaccia.jpg" alt="Chapati">
+            <h3>Focaccia</h3>
+        </div>
+        <div class="food-item">
+        <img src="images/panzerotto.jpg" alt="Chapati">
+        <h3>Panzerotto</h3>
+        </div>
+        <div class="food-item">
+        <img src="images/lasagna.jpg" alt="Chapati">
+        <h3>Lasagna</h3>
+        </div>
+        <div class="food-item">
+        <img src="images/Gnocchi.jpeg" alt="Chapati">
+        <h3>Gnocchi</h3>
+        </div>
+        <div class="food-item">
+        <img src="images/arancini.jpg" alt="Chapati">
+        <h3>Arancini</h3>
+        </div>
+
+    <a href="start.html" class="back-button">Back to Menu</a>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Indian Foods</title>
+    <link rel="stylesheet" href="styles.css"> <!-- Link external CSS -->
+</head>
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Arial, sans-serif;
+    }
+    body {
+        background-color: #f5f5f5;
+        text-align: center;
+    }
+    h1 {
+        margin-top: 20px;
+        color: #d32f2f;
+    }
+    .food-container {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 20px;
+        padding: 20px;
+    }
+    .food-item {
+        background: white;
+        padding: 15px;
+        border-radius: 10px;
+        box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+        width: 250px;
+        text-align: center;
+    }
+    .food-item img {
+        width: 100%;
+        height: 150px;
+        border-radius: 10px;
+        object-fit: cover;
+    }
+    .food-item h3 {
+        margin: 10px 0;
+    }
+    .back-button {
+        display: inline-block;
+        margin-top: 20px;
+        padding: 10px 20px;
+        background: #d32f2f;
+        color: white;
+        text-decoration: none;
+        border-radius: 5px;
+    }
+    .back-button:hover {
+        background: #b71c1c;
+    }
+</style>
+<body>
+    <h1>Korean Foods</h1>
+    
+    <div class="food-container">
+        <div class="food-item">
+            <img src="images/ram.jpg" alt="Idly">
+            <h3>Ramyeon</h3>
+        </div>
+        <div class="food-item">
+            <img src="images/tteok.webp" alt="Dosa">
+            <h3>Tteokbokki</h3>
+        </div>
+        <div class="food-item">
+            <img src="images/korean-fried-chicken.jpg" alt="Biryani">
+            <h3>Korean fried chicken</h3>
+        </div>
+        <div class="food-item">
+            <img src="images/sushi.jpg" alt="Chapati">
+            <h3>Sushi</h3>
+        </div>
+        <div class="food-item">
+        <img src="images/Kimchi.jpg" alt="Chapati">
+        <h3>Kimchi</h3>
+        </div>
+        <div class="food-item">
+        <img src="images/hotteok.jpg" alt="Chapati">
+        <h3>Hotteok</h3>
+        </div>
+        <div class="food-item">
+        <img src="images/chimaek.jpg" alt="Chapati">
+        <h3>Chimaek</h3>
+        </div>
+        <div class="food-item">
+        <img src="images/japchae.jpg" alt="Chapati">
+        <h3>Japchae</h3>
+        </div>
+
+    <a href="start.html" class="back-button">Back to Menu</a>
+</body>
+</html>

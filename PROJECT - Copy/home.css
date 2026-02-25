@@ -1,0 +1,50 @@
+*{
+    margin: 0px;
+    padding: 0px;
+}
+@font-face{
+    font-family: title;
+    src: url(PotttaOne-Regular.ttf);
+}
+@font-face{
+    font-family: wel;
+    src: url(Memphis\ River.otf);
+}
+.back-image{
+    position: absolute;
+    top: 0%;
+    left:0;
+    width: 100%;
+    min-height: 100vh;
+    background-image: url(res.img.jpg);
+    background-repeat: no-repeat;
+    background-size: cover;
+    z-index: -1;
+    filter: blur(2px);
+}
+.content{
+    color: black;
+    margin-top: 100px;
+    text-align: center;
+}
+.content h1{
+    font-family: 'title';
+    font-size: 500%;
+}
+.content h3{
+    color: aqua;
+    font-family: 'wel';
+    font-size: 250%;
+    margin-top: 2%;
+}
+.but{
+    background-color: orange;
+    color: white;
+    height: 50px;
+    width: 100px;
+    margin-top: 10%;
+    font-size: medium;
+    border-radius: 30px;
+    cursor: pointer;
+    
+}
