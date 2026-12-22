@@ -1,0 +1,20 @@
+[
+  {"name":"Chicken Biriyani","category":"Indian","price":249,"rating":4.8,"veg":false,"spicy":3,"tags":["spicy","rice","popular","non-veg"]},
+  {"name":"Masala Dosa","category":"Indian","price":120,"rating":4.6,"veg":true,"spicy":2,"tags":["breakfast","crispy","veg","light"]},
+  {"name":"Paneer Butter Masala","category":"Indian","price":220,"rating":4.7,"veg":true,"spicy":2,"tags":["creamy","curry","veg","popular"]},
+  {"name":"Pani Puri","category":"Indian","price":80,"rating":4.5,"veg":true,"spicy":3,"tags":["snack","street-food","tangy","light"]},
+  {"name":"Hakka Noodles","category":"Chinese","price":180,"rating":4.4,"veg":true,"spicy":2,"tags":["noodles","wok","veg"]},
+  {"name":"Chicken Fried Rice","category":"Chinese","price":210,"rating":4.5,"veg":false,"spicy":2,"tags":["rice","wok","non-veg"]},
+  {"name":"Steamed Dumplings","category":"Chinese","price":160,"rating":4.6,"veg":true,"spicy":1,"tags":["snack","light","veg"]},
+  {"name":"Margherita Pizza","category":"Italian","price":299,"rating":4.7,"veg":true,"spicy":0,"tags":["cheesy","baked","popular","veg"]},
+  {"name":"White Sauce Pasta","category":"Italian","price":260,"rating":4.5,"veg":true,"spicy":0,"tags":["creamy","cheesy","veg"]},
+  {"name":"Lasagna","category":"Italian","price":320,"rating":4.6,"veg":false,"spicy":1,"tags":["baked","cheesy","non-veg"]},
+  {"name":"Kimchi Fried Rice","category":"Korean","price":240,"rating":4.5,"veg":false,"spicy":3,"tags":["spicy","rice","tangy"]},
+  {"name":"Korean Fried Chicken","category":"Korean","price":290,"rating":4.8,"veg":false,"spicy":3,"tags":["crispy","spicy","popular","non-veg"]},
+  {"name":"Sushi Platter","category":"Japanese","price":450,"rating":4.9,"veg":false,"spicy":1,"tags":["premium","seafood","light"]},
+  {"name":"Gulab Jamun","category":"Dessert","price":90,"rating":4.7,"veg":true,"spicy":0,"tags":["sweet","dessert","popular"]},
+  {"name":"Chocolate Ice Cream","category":"Dessert","price":110,"rating":4.6,"veg":true,"spicy":0,"tags":["sweet","dessert","cold"]},
+  {"name":"Fresh Orange Juice","category":"Juice","price":70,"rating":4.4,"veg":true,"spicy":0,"tags":["drink","fresh","light","healthy"]},
+  {"name":"Family Biriyani Pack","category":"Family Pack","price":699,"rating":4.8,"veg":false,"spicy":3,"tags":["family","rice","popular","sharing"]},
+  {"name":"Veg Family Combo","category":"Family Pack","price":549,"rating":4.6,"veg":true,"spicy":2,"tags":["family","veg","sharing","combo"]}
+]

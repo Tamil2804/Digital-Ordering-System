@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Food Menu</title>
+  <link rel="stylesheet" href="start.css" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+    }
+    .back-image {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      min-height: 100vh;
+      background-image: url(rees.img.jpg);
+      background-repeat: no-repeat;
+      background-size: cover;
+      z-index: -1;
+      filter: blur(1px);
+    }
+    .container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+      margin-top: 9%;
+    }
+    .ab {
+      background-color: rgb(255, 0, 13);
+      color: white;
+      height: 80px;
+      width: 200px;
+      font-size: medium;
+      border-radius: 30px;
+      border: none;
+      cursor: pointer;
+    }
+    .ab:hover {
+      background-color: rgb(200, 0, 10);
+    }
+    #food-display {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 24px;
+      font-weight: bold;
+      color: white;
+      background: rgba(0, 0, 0, 0.5);
+      padding: 20px;
+      border-radius: 10px;
+      display: none;
+    }
+    .cart-count {
+      color: white;
+      font-size: 16px;
+      background: red;
+      border-radius: 50%;
+      padding: 4px 10px;
+      position: absolute;
+      top: 10px;
+      right: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="back-image"></div>
+
+  <div class="container">
+    <button class="ab" onclick="location.href='indian.html'">INDIAN FOODS</button>
+    <button class="ab" onclick="location.href='chinese.html'">CHINESE FOODS</button>
+    <button class="ab" onclick="location.href='korean.html'">KOREAN FOODS</button>
+    <button class="ab" onclick="location.href='italiyan.html'">ITALIAN FOODS</button>
+    <button class="ab" onclick="location.href='malaysian.html'">MALAYSIAN FOODS</button>
+    <button class="ab" onclick="location.href='juice.html'">JUICE</button>
+    <button class="ab" onclick="location.href='icecream.html'">ICE CREAMS</button>
+    <button class="ab" onclick="location.href='familypacks.html'">FAMILY PACKS</button>
+    <button class="ab" onclick="location.href='specialdeserts.html'">SPECIAL DESSERTS</button>
+  </div>
+
+  
+
+</body>
+</html>

@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Indian Foods</title>
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background-color: #f5f5f5;
+      text-align: center;
+    }
+
+    h1 {
+      margin-top: 20px;
+      color: #d32f2f;
+    }
+
+    .food-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+      padding: 20px;
+    }
+
+    .food-item {
+      background: white;
+      padding: 15px;
+      border-radius: 10px;
+      box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+      width: 250px;
+      text-align: center;
+    }
+
+    .food-item img {
+      width: 100%;
+      height: 150px;
+      border-radius: 10px;
+      object-fit: cover;
+    }
+
+    .food-item h3 {
+      margin: 10px 0;
+    }
+
+    .add-to-cart {
+      background: #ff5722;
+      color: white;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: bold;
+      transition: background 0.3s ease, transform 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .add-to-cart i {
+      font-size: 18px;
+    }
+
+    .add-to-cart:hover {
+      background: #e64a19;
+      transform: scale(1.05);
+    }
+
+    .cart-view {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background: white;
+      padding: 10px;
+      border-radius: 10px;
+      box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .cart-view i {
+      font-size: 24px;
+      color: #161515;
+    }
+
+    .cart-count {
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    .cart-details {
+      position: fixed;
+      top: 80px;
+      right: 20px;
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+      width: 300px;
+      display: none;
+    }
+
+    .cart-details h2 {
+      margin-bottom: 10px;
+      color: #1b1a1a;
+    }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .cart-item-name {
+      font-weight: bold;
+    }
+
+    .cart-item-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .cart-item-controls button {
+      background: #181717;
+      color: white;
+      border: none;
+      padding: 5px 10px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .cart-item-controls button:hover {
+      background: #333;
+    }
+
+    .cart-total {
+      margin-top: 10px;
+      font-weight: bold;
+      text-align: right;
+    }
+
+    .back-button {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  padding: 10px 20px;
+  background: #d32f2f;
+  color: white;
+  text-decoration: none;
+  border-radius: 5px;
+  font-weight: bold;
+  z-index: 1000;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.back-button:hover {
+  background: #b71c1c;
+}
+
+.cart-actions {
+  position: fixed;
+  top: 70px; /* Position it just below the cart icon */
+  right: 20px;
+  z-index: 999;
+}
+
+.place-order {
+  background: #388e3c;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.2s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.place-order:hover {
+  background: #2e7d32;
+  transform: scale(1.05);
+}
+
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  background-color: white;
+  padding: 20px;
+  border-radius: 5px;
+  max-width: 500px;
+  width: 90%;
+}
+
+.modal-buttons {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 20px;
+}
+
+.modal-buttons button {
+  padding: 10px 15px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.modal-buttons button:first-child {
+  background-color: #4CAF50;
+  color: white;
+}
+
+.modal-buttons button:last-child {
+  background-color: #f44336;
+  color: white;
+}
+
+
+  </style>
+</head>
+<body>
+  <a href="start.html" class="back-button">← Back to Menu</a>
+  
+  <h1>Indian Foods</h1>
+
+  <!-- Cart View -->
+  <div class="cart-view" onclick="toggleCartDetails()">
+    <i class="fas fa-shopping-cart"></i>
+    <span class="cart-count">0</span>
+  </div>
+
+  <!-- Cart Details -->
+<div class="cart-details" id="cartDetails">
+  <h2>Your Cart</h2>
+  <div id="cartItems"></div>
+  <div class="cart-total">
+    Total: ₹<span id="cartTotal">0</span>
+  </div>
+  
+
+  <!-- Place Order Button inside cart details -->
+  <button class="place-order" onclick="placeOrder()">Place Order</button>
+</div>
+
+  
+
+  <!-- Food Items -->
+  <div class="food-container">
+    <div class="food-item">
+      <img src="images/idly.jpg" alt="Idly" />
+      <h3>Idly</h3>
+      <button class="add-to-cart" onclick="addToCart('Idly', 30)">
+        <i class="fas fa-cart-plus"></i> Add
+      </button>
+    </div>
+    <div class="food-item">
+      <img src="images/dosa.jpg" alt="Dosa" />
+      <h3>Dosa</h3>
+      <button class="add-to-cart" onclick="addToCart('Dosa', 50)">
+        <i class="fas fa-cart-plus"></i> Add
+      </button>
+    </div>
+    <div class="food-item">
+      <img src="images/pongal.jpg" alt="Pongal" />
+      <h3>Pongal</h3>
+      <button class="add-to-cart" onclick="addToCart('Pongal', 40)">
+        <i class="fas fa-cart-plus"></i> Add
+      </button>
+    </div>
+    <div class="food-item">
+      <img src="images/chapathi.jpg" alt="Chapati" />
+      <h3>Chapati</h3>
+      <button class="add-to-cart" onclick="addToCart('Chapati', 20)">
+        <i class="fas fa-cart-plus"></i> Add
+      </button>
+    </div>
+    <div class="food-item">
+      <img src="images/fried_rice.jpg" alt="Fried Rice" />
+      <h3>Fried Rice</h3>
+      <button class="add-to-cart" onclick="addToCart('Fried Rice', 60)">
+        <i class="fas fa-cart-plus"></i> Add
+      </button>
+    </div>
+    <div class="food-item">
+      <img src="images/biriyani.jpg" alt="Biryani" />
+      <h3>Biryani</h3>
+      <button class="add-to-cart" onclick="addToCart('Biryani', 120)">
+        <i class="fas fa-cart-plus"></i> Add
+      </button>
+    </div>
+    <div class="food-item">
+      <img src="images/meals.jpg" alt="Non-Meals" />
+      <h3>Non-Meals</h3>
+      <button class="add-to-cart" onclick="addToCart('Non-Meals', 80)">
+        <i class="fas fa-cart-plus"></i> Add
+      </button>
+    </div>
+    <div class="food-item">
+      <img src="images/poratta.jpg" alt="Poratta" />
+      <h3>Poratta</h3>
+      <button class="add-to-cart" onclick="addToCart('Poratta', 25)">
+        <i class="fas fa-cart-plus"></i> Add
+      </button>
+    </div>
+  </div>
+
+  <div class="modal" id="unavailableModal" style="display: none;">
+  <div class="modal-content">
+    <h3>Some items are unavailable:</h3>
+    <ul id="unavailableList"></ul>
+    <div class="modal-buttons">
+      <button onclick="proceedWithoutItems()">Proceed without them</button>
+      <button onclick="replaceUnavailableItems()">Replace</button>
+    </div>
+  </div>
+</div>
+
+
+
+  <script src="cart.js"></script>
+</body>
+</html>

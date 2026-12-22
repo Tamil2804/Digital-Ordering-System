@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Admin Panel</title>
+  <style>
+    body { font-family: Arial; padding: 20px; }
+    table { border-collapse: collapse; width: 100%; margin-top: 20px; }
+    th, td { border: 1px solid #ccc; padding: 10px; }
+    th { background-color: #f2f2f2; }
+    button { padding: 6px 12px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h1>Kitchen Admin Panel</h1>
+  <table id="ordersTable">
+    <thead>
+      <tr>
+        <th>Order ID</th>
+        <th>Status</th>
+        <th>Phone</th>
+        <th>Created At</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+  <script>
+    async function fetchOrders() {
+      const res = await fetch('/orders');
+      const orders = await res.json();
+      const tbody = document.querySelector('#ordersTable tbody');
+      tbody.innerHTML = '';
+
+      orders.forEach(order => {
+        const tr = document.createElement('tr');
+
+        tr.innerHTML = `
+          <td>${order.id}</td>
+          <td>${order.status}</td>
+          <td>${order.phone || 'N/A'}</td>
+          <td>${order.created_at}</td>
+          <td>
+            ${order.status !== 'ready'
+              ? `<button onclick="markReady(${order.id})">Mark as Ready</button>`
+              : '<span>✔ Ready</span>'
+            }
+          </td>
+        `;
+
+        tbody.appendChild(tr);
+      });
+    }
+
+    async function markReady(id) {
+      const res = await fetch(`/order/ready/${id}`, { method: 'POST' });
+      const data = await res.json();
+      alert(data.message || 'Order updated');
+      fetchOrders();
+    }
+
+    fetchOrders();
+  </script>
+</body>
+</html>

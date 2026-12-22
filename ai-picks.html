@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Smart Picks — Digital Food Ordering</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; background: #fff7ed; color: #1f2937; }
+    header { background: #ea580c; color: #fff; padding: 20px; text-align: center; }
+    .controls { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; padding: 20px; }
+    select, input, button { padding: 10px 14px; border-radius: 8px; border: 1px solid #d1d5db; font-size: 15px; }
+    button { background: #ea580c; color: #fff; border: none; cursor: pointer; font-weight: bold; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; padding: 0 20px 30px; max-width: 1100px; margin: auto; }
+    .card { background: #fff; border-radius: 12px; padding: 18px; box-shadow: 0 2px 8px rgba(0,0,0,.08); }
+    .score { float: right; color: #ea580c; font-weight: bold; }
+    .reason { font-size: 13px; color: #4b5563; margin: 4px 0; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🤖 AI Smart Picks</h1>
+    <p>Tell us your mood and budget — our recommendation engine picks your best dishes.</p>
+  </header>
+
+  <div class="controls">
+    <select id="mood">
+      <option value="">Any mood</option>
+      <option value="spicy">🌶️ Spicy</option>
+      <option value="mild">Mild</option>
+      <option value="sweet">🍰 Sweet</option>
+      <option value="popular">⭐ Popular</option>
+      <option value="light">Light</option>
+      <option value="family">👨‍👩‍👧 Family</option>
+    </select>
+    <input id="budget" type="number" placeholder="Budget (₹)" min="0" />
+    <label><input id="vegOnly" type="checkbox" /> Veg only</label>
+    <button onclick="loadPicks()">Get my picks</button>
+  </div>
+
+  <div class="grid" id="results"></div>
+
+  <script>
+    async function loadPicks() {
+      const mood = document.getElementById('mood').value;
+      const budget = document.getElementById('budget').value;
+      const vegOnly = document.getElementById('vegOnly').checked;
+      const params = new URLSearchParams({ mood, budget, vegOnly });
+      const res = await fetch('/api/recommendations?' + params);
+      const dishes = await res.json();
+      document.getElementById('results').innerHTML = dishes.map((d, i) => `
+        <div class="card">
+          <span class="score">${d.score}/100</span>
+          <h3>${i === 0 ? '🏆 ' : ''}${d.name}</h3>
+          <p>${d.category} · ₹${d.price} · ${d.rating}★ · ${d.veg ? '🟢 Veg' : '🔴 Non-veg'}</p>
+          ${d.reasons.map(r => `<p class="reason">✓ ${r}</p>`).join('')}
+        </div>`).join('');
+    }
+    loadPicks();
+  </script>
+</body>
+</html>
